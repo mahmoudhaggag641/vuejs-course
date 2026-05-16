@@ -1,14 +1,22 @@
 import { createApp } from 'vue'
-import App from './App.vue'
 
-const app = createApp(App)
+const counterApp = createApp({
+  data: () => ({ count: 0 }),
+  template: `
+    <button @click="count++">
+      Counter: {{ count }}
+    </button>
+  `
+})
+counterApp.mount('#counter-widget')
 
-console.log('Vue version:', app.version)
-
-// catch any error globally
-app.config.errorHandler = (err, instance, info) => {
-  console.error('🚨 Caught:', err.message)
-  console.error('   info:', info)
-}
-
-app.mount('#app')
+const clockApp = createApp({
+  data: () => ({ time: new Date().toLocaleTimeString() }),
+  mounted() {
+    setInterval(() => {
+      this.time = new Date().toLocaleTimeString()
+    }, 1000)
+  },
+  template: '<p>{{ time }}</p>'
+})
+clockApp.mount('#clock-widget')
