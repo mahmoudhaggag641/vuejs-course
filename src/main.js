@@ -1,24 +1,14 @@
 import { createApp } from 'vue'
-// import App from './App.vue'
+import App from './App.vue'
 
-let timerId
+const app = createApp(App)
 
-const app = createApp({
-  data: () => ({ time: new Date().toLocaleTimeString() }),
-  mounted() {
-    timerId = setInterval(() => {
-      console.log('[tick]', this.time)
-      this.time = new Date().toLocaleTimeString()
-    }, 1000)
-  },
-  template: '<p>{{ time }}</p>'
-})
+console.log('Vue version:', app.version)
 
-// cleanup before unmount
-app.onUnmount(() => {
-  clearInterval(timerId)
-  console.log('✓ Interval cleaned up')
-})
+// catch any error globally
+app.config.errorHandler = (err, instance, info) => {
+  console.error('🚨 Caught:', err.message)
+  console.error('   info:', info)
+}
 
 app.mount('#app')
-setTimeout(() => app.unmount(), 3000)
