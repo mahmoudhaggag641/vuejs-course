@@ -1,26 +1,36 @@
 <script setup>
 import { ref } from 'vue'
 
-const rawHtml = ref('<strong>مرحبا</strong> من <em>v-html</em>!')
+const isLoading = ref(false)
+
+function save() {
+  isLoading.value = true
+  setTimeout(() => {
+    isLoading.value = false
+  }, 3000)
+}
 </script>
 
 <template>
-  <p>مع mustache:</p>
-  <p class="code">{{ rawHtml }}</p>
-
-  <p>مع v-html:</p>
-  <p v-html="rawHtml"></p>
+  <button :disabled="isLoading" @click="save">
+    {{ isLoading ? 'Loading...' : 'Save' }}
+  </button>
 </template>
 
 <style scoped>
-p {
-  font-family: monospace;
+button {
+  padding: 12px 28px;
   font-size: 16px;
-  margin: 0 0 12px;
+  font-weight: 600;
+  background: #42b883;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
 }
-.code {
-  background: #f3f4f6;
-  padding: 8px 12px;
-  border-radius: 6px;
+button:disabled {
+  background: #cbd5e1;
+  cursor: not-allowed;
+  opacity: 0.6;
 }
 </style>
