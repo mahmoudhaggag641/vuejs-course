@@ -1,35 +1,26 @@
 <script setup>
 import { ref } from 'vue'
 
-const message = ref('Hello Vue!')
-const count = ref(0)
+const rawHtml = ref('<strong>مرحبا</strong> من <em>v-html</em>!')
 </script>
 
 <template>
-  <h1>{{ message }}</h1>
-  <p>Clicked {{ count }} times</p>
+  <p>مع mustache:</p>
+  <p class="code">{{ rawHtml }}</p>
 
-  <button @click="count++">+1</button>
+  <p>مع v-html:</p>
+  <p v-html="rawHtml"></p>
 </template>
 
 <style scoped>
-h1 {
-  font-family: monospace;
-  margin: 0 0 16px;
-}
 p {
   font-family: monospace;
-  font-size: 18px;
-  margin: 0 0 16px;
-}
-button {
-  padding: 10px 22px;
   font-size: 16px;
-  font-weight: 600;
-  background: #42b883;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
+  margin: 0 0 12px;
+}
+.code {
+  background: #f3f4f6;
+  padding: 8px 12px;
+  border-radius: 6px;
 }
 </style>
