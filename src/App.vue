@@ -1,36 +1,32 @@
 <script setup>
-import { ref } from 'vue'
+import { reactive } from 'vue'
 
-const isLoading = ref(false)
-
-function save() {
-  isLoading.value = true
-  setTimeout(() => {
-    isLoading.value = false
-  }, 3000)
-}
+const cardAttrs = reactive({
+  id: 'user-card',
+  title: 'Mahmoud Haggag',
+  class: 'card primary',
+  'data-role': 'instructor',
+})
 </script>
 
 <template>
-  <button :disabled="isLoading" @click="save">
-    {{ isLoading ? 'Loading...' : 'Save' }}
-  </button>
+  <div v-bind="cardAttrs">
+    {{ cardAttrs.title }}
+  </div>
 </template>
 
 <style scoped>
-button {
-  padding: 12px 28px;
-  font-size: 16px;
-  font-weight: 600;
+.card {
+  padding: 18px 24px;
+  border-radius: 12px;
+  font-family: monospace;
+  font-size: 18px;
+  font-weight: 700;
+  display: inline-block;
+}
+.primary {
   background: #42b883;
   color: white;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-}
-button:disabled {
-  background: #cbd5e1;
-  cursor: not-allowed;
-  opacity: 0.6;
+  box-shadow: 0 8px 24px rgba(66, 184, 131, 0.34);
 }
 </style>
