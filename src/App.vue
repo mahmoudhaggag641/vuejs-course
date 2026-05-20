@@ -1,47 +1,35 @@
 <script setup>
-import HelloWorld from './components/HelloWorld.vue'
-import TheWelcome from './components/TheWelcome.vue'
+import { ref } from 'vue'
+
+const message = ref('Hello Vue!')
+const count = ref(0)
 </script>
 
 <template>
-  <header>
-    <img alt="Vue logo" class="logo" src="./assets/logo.svg" width="125" height="125" />
+  <h1>{{ message }}</h1>
+  <p>Clicked {{ count }} times</p>
 
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
-    </div>
-  </header>
-
-  <main>
-    <TheWelcome />
-  </main>
+  <button @click="count++">+1</button>
 </template>
 
 <style scoped>
-header {
-  line-height: 1.5;
+h1 {
+  font-family: monospace;
+  margin: 0 0 16px;
 }
-
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
+p {
+  font-family: monospace;
+  font-size: 18px;
+  margin: 0 0 16px;
 }
-
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
-  }
-
-  .logo {
-    margin: 0 2rem 0 0;
-  }
-
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
-  }
+button {
+  padding: 10px 22px;
+  font-size: 16px;
+  font-weight: 600;
+  background: #42b883;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
 }
 </style>
