@@ -27,6 +27,8 @@ A free, Video course that teaches **Vue.js from the ground up**, using a single 
 | 1 | What is Vue.js? — Philosophy & overview | _(theory only — no code)_ | _[https://youtu.be/VBtip7MiwjA]_ |
 | 2 | Bootstrapping a Vue project with Vite | [`episode-2`](../../tree/episode-2) | _[https://youtu.be/rwbGL9pfU00]_ |
 | 3 | Application Instance — `mount`, `unmount`, `config` | [`episode-3`](../../tree/episode-3) | _[https://youtu.be/pVV8Q0jC0gA]_ |
+| 4 | SPA vs MPA — when Vue makes sense | _(theory only — no code)_ | _[https://youtu.be/S-E8TeO3_Vc]_ |
+| 5 | Template Syntax — Interpolation, v-html, v-bind, Render Functions | [`episode-5`](../../tree/episode-5) | _[https://youtu.be/zchOCwgXhO4]_ |
 
 > 🔄 The repo grows with each new episode. **Star** it to follow along.
 
@@ -61,15 +63,15 @@ Visit `http://localhost:5173` in your browser.
 
 ---
 
-## 🧭 Per-Scene Exploration (Episode 3)
+## 🧭 Per-Scene Exploration
 
-Episode 3 ships with **one commit per scene**. Inside the `episode-3` branch you can check out any specific scene to see exactly the code that was on screen for that part of the video. See the branch's README for the commit-to-scene table.
+Code episodes ship with **one commit per scene**. Inside any episode branch you can check out a specific scene to see exactly the code that was on screen for that part of the video. See each branch's README for the commit-to-scene table.
 
 ```bash
-git checkout episode-3
-git log --oneline   # browse scenes
+git checkout episode-5             # or any other episode branch
+git log --oneline                  # browse scenes
 git checkout <scene-commit-hash>   # jump to a specific demo
-git checkout episode-3   # back to the latest state
+git checkout episode-5             # back to the latest state
 ```
 
 ---
