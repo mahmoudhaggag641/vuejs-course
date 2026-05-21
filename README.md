@@ -29,6 +29,7 @@ A free, Video course that teaches **Vue.js from the ground up**, using a single 
 | 3 | Application Instance — `mount`, `unmount`, `config` | [`episode-3`](../../tree/episode-3) | _[https://youtu.be/pVV8Q0jC0gA]_ |
 | 4 | SPA vs MPA — when Vue makes sense | _(theory only — no code)_ | _[https://youtu.be/S-E8TeO3_Vc]_ |
 | 5 | Template Syntax — Interpolation, v-html, v-bind, Render Functions | [`episode-5`](../../tree/episode-5) | _[https://youtu.be/zchOCwgXhO4]_ |
+| 6 | JavaScript Expressions inside Vue Templates | [`episode-6`](../../tree/episode-6) | _[https://youtu.be/uXouF6KxmFI]_ |
 
 > 🔄 The repo grows with each new episode. **Star** it to follow along.
 
