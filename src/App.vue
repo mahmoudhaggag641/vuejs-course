@@ -1,18 +1,18 @@
 <script setup>
 import { ref } from 'vue'
 
-const ok = ref(true)
-const msg = ref('hello')
+const price = ref(49.5)
 </script>
 
 <template>
-  <p>{{ ok ? msg : 'none' }}</p>
+  <p>{{ $money(price) }}</p>
 </template>
 
 <style scoped>
 p {
   font-family: monospace;
-  font-size: 22px;
+  font-size: 28px;
+  font-weight: 700;
   color: #42b883;
   margin: 0;
 }
