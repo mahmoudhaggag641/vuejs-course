@@ -1,22 +1,18 @@
 <script setup>
 import { ref } from 'vue'
 
-const name = ref('mahmoud')
-
-function shout(text) {
-  return text.toUpperCase() + '!'
-}
+const ok = ref(true)
+const msg = ref('hello')
 </script>
 
 <template>
-  <p>{{ shout(name) }}</p>
+  <p>{{ ok ? msg : 'none' }}</p>
 </template>
 
 <style scoped>
 p {
   font-family: monospace;
-  font-size: 24px;
-  font-weight: 700;
+  font-size: 22px;
   color: #42b883;
   margin: 0;
 }
