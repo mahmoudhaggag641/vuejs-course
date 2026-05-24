@@ -1,33 +1,25 @@
 <script setup>
 import { ref } from 'vue'
 
-const checked = ref(false)
-const checkedNames = ref([])
+const picked = ref('')
 </script>
 
 <template>
-  <h3>Single (boolean)</h3>
-  <input type="checkbox" v-model="checked" />
-  <p>checked = {{ checked }}</p>
+  <input type="radio" value="One" v-model="picked" /> One
+  <input type="radio" value="Two" v-model="picked" /> Two
+  <input type="radio" value="Three" v-model="picked" /> Three
 
-  <h3>Multiple (array)</h3>
-  <input type="checkbox" value="Jack" v-model="checkedNames" /> Jack
-  <input type="checkbox" value="John" v-model="checkedNames" /> John
-  <input type="checkbox" value="Mike" v-model="checkedNames" /> Mike
-  <p>checkedNames = {{ checkedNames }}</p>
+  <p>Picked: {{ picked }}</p>
 </template>
 
 <style scoped>
-h3 {
-  font-family: monospace;
-  margin: 16px 0 8px;
-  color: #42b883;
-}
-input[type="checkbox"] {
+input[type="radio"] {
   margin-right: 4px;
+  margin-left: 12px;
 }
 p {
   font-family: monospace;
+  margin-top: 16px;
   color: #42b883;
 }
 </style>
