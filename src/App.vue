@@ -1,36 +1,33 @@
 <script setup>
 import { ref } from 'vue'
 
-const message = ref('')
-const bio = ref('')
+const checked = ref(false)
+const checkedNames = ref([])
 </script>
 
 <template>
-  <input v-model="message" placeholder="type a message" />
-  <p>Synced: {{ message }}</p>
+  <h3>Single (boolean)</h3>
+  <input type="checkbox" v-model="checked" />
+  <p>checked = {{ checked }}</p>
 
-  <textarea v-model="bio" placeholder="tell me about yourself" />
-  <pre>{{ bio }}</pre>
+  <h3>Multiple (array)</h3>
+  <input type="checkbox" value="Jack" v-model="checkedNames" /> Jack
+  <input type="checkbox" value="John" v-model="checkedNames" /> John
+  <input type="checkbox" value="Mike" v-model="checkedNames" /> Mike
+  <p>checkedNames = {{ checkedNames }}</p>
 </template>
 
 <style scoped>
-input, textarea {
-  display: block;
-  padding: 8px 12px;
+h3 {
   font-family: monospace;
-  font-size: 14px;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
-  margin-bottom: 6px;
-  width: 280px;
+  margin: 16px 0 8px;
+  color: #42b883;
 }
-textarea {
-  height: 80px;
-  resize: vertical;
+input[type="checkbox"] {
+  margin-right: 4px;
 }
-p, pre {
+p {
   font-family: monospace;
-  margin: 0 0 16px;
   color: #42b883;
 }
 </style>
