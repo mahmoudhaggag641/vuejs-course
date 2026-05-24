@@ -1,25 +1,43 @@
 <script setup>
 import { ref } from 'vue'
 
-const picked = ref('')
+const selected = ref('')
+const selectedMany = ref([])
 </script>
 
 <template>
-  <input type="radio" value="One" v-model="picked" /> One
-  <input type="radio" value="Two" v-model="picked" /> Two
-  <input type="radio" value="Three" v-model="picked" /> Three
+  <h3>Single select</h3>
+  <select v-model="selected">
+    <option disabled value="">Please select one</option>
+    <option>A</option>
+    <option>B</option>
+    <option>C</option>
+  </select>
+  <p>Selected: {{ selected }}</p>
 
-  <p>Picked: {{ picked }}</p>
+  <h3>Multi-select</h3>
+  <select v-model="selectedMany" multiple>
+    <option>A</option>
+    <option>B</option>
+    <option>C</option>
+  </select>
+  <p>Selected: {{ selectedMany }}</p>
 </template>
 
 <style scoped>
-input[type="radio"] {
-  margin-right: 4px;
-  margin-left: 12px;
+h3 {
+  font-family: monospace;
+  margin: 16px 0 8px;
+  color: #42b883;
+}
+select {
+  font-family: monospace;
+  padding: 6px 10px;
+  margin-bottom: 6px;
 }
 p {
   font-family: monospace;
-  margin-top: 16px;
   color: #42b883;
+  margin: 0;
 }
 </style>
