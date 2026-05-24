@@ -1,45 +1,24 @@
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 
-const fruits = ref(['apple', 'banana'])
+const users = ref([
+  { id: 1, name: 'Mahmoud', active: true },
+  { id: 2, name: 'Sara', active: false },
+  { id: 3, name: 'Omar', active: true },
+])
 
-function addOne() {
-  fruits.value.push('cherry')
-}
-
-function keepLong() {
-  fruits.value = fruits.value.filter((f) => f.length > 5)
-}
+const activeUsers = computed(() => users.value.filter((u) => u.active))
 </script>
 
 <template>
-  <div class="actions">
-    <button @click="addOne">add (mutating)</button>
-    <button @click="keepLong">keep long names (replace)</button>
-  </div>
-
   <ul>
-    <li v-for="f in fruits" :key="f">{{ f }}</li>
+    <li v-for="user in activeUsers" :key="user.id">
+      {{ user.name }}
+    </li>
   </ul>
 </template>
 
 <style scoped>
-.actions {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 16px;
-}
-button {
-  padding: 8px 14px;
-  font-size: 13px;
-  font-weight: 600;
-  font-family: monospace;
-  background: #42b883;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-}
 ul {
   list-style: none;
   padding: 0;
