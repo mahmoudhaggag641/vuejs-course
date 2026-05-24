@@ -1,47 +1,34 @@
 <script setup>
-import HelloWorld from './components/HelloWorld.vue'
-import TheWelcome from './components/TheWelcome.vue'
+import { ref } from 'vue'
+
+const type = ref('A')
 </script>
 
 <template>
-  <header>
-    <img alt="Vue logo" class="logo" src="./assets/logo.svg" width="125" height="125" />
+  <select v-model="type">
+    <option>A</option>
+    <option>B</option>
+    <option>C</option>
+    <option>D</option>
+  </select>
 
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
-    </div>
-  </header>
-
-  <main>
-    <TheWelcome />
-  </main>
+  <p v-if="type === 'A'">Type is A</p>
+  <p v-else-if="type === 'B'">Type is B</p>
+  <p v-else-if="type === 'C'">Type is C</p>
+  <p v-else>Something else</p>
 </template>
 
 <style scoped>
-header {
-  line-height: 1.5;
+select {
+  padding: 6px 10px;
+  font-family: monospace;
+  font-size: 14px;
+  margin-bottom: 16px;
 }
-
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
-}
-
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
-  }
-
-  .logo {
-    margin: 0 2rem 0 0;
-  }
-
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
-  }
+p {
+  font-family: monospace;
+  font-size: 18px;
+  color: #42b883;
+  margin: 0;
 }
 </style>
