@@ -1,47 +1,36 @@
 <script setup>
-import HelloWorld from './components/HelloWorld.vue'
-import TheWelcome from './components/TheWelcome.vue'
+import { ref } from 'vue'
+
+const message = ref('')
+const bio = ref('')
 </script>
 
 <template>
-  <header>
-    <img alt="Vue logo" class="logo" src="./assets/logo.svg" width="125" height="125" />
+  <input v-model="message" placeholder="type a message" />
+  <p>Synced: {{ message }}</p>
 
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
-    </div>
-  </header>
-
-  <main>
-    <TheWelcome />
-  </main>
+  <textarea v-model="bio" placeholder="tell me about yourself" />
+  <pre>{{ bio }}</pre>
 </template>
 
 <style scoped>
-header {
-  line-height: 1.5;
-}
-
-.logo {
+input, textarea {
   display: block;
-  margin: 0 auto 2rem;
+  padding: 8px 12px;
+  font-family: monospace;
+  font-size: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  margin-bottom: 6px;
+  width: 280px;
 }
-
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
-  }
-
-  .logo {
-    margin: 0 2rem 0 0;
-  }
-
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
-  }
+textarea {
+  height: 80px;
+  resize: vertical;
+}
+p, pre {
+  font-family: monospace;
+  margin: 0 0 16px;
+  color: #42b883;
 }
 </style>
