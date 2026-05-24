@@ -1,15 +1,15 @@
 <script setup>
 import { ref } from 'vue'
 
-const count = ref(0)
+const event = ref('click')
 
-function add() {
-  count.value++
+function handle() {
+  console.log('fired!')
 }
 </script>
 
 <template>
-  <button @click="add">+1 ({{ count }})</button>
+  <button @[event]="handle">action</button>
 </template>
 
 <style scoped>
