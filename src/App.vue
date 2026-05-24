@@ -1,57 +1,55 @@
 <script setup>
-import { reactive } from 'vue'
+import { ref } from 'vue'
 
-const user = reactive({
-  name: 'Mahmoud',
-  role: 'instructor',
-  city: 'Cairo',
-})
+const fruits = ref(['apple', 'banana'])
 
-const groups = [
-  { name: 'fruits', items: ['apple', 'banana'] },
-  { name: 'colors', items: ['red', 'green'] },
-]
+function addOne() {
+  fruits.value.push('cherry')
+}
+
+function keepLong() {
+  fruits.value = fruits.value.filter((f) => f.length > 5)
+}
 </script>
 
 <template>
-  <h3>Object</h3>
-  <ul>
-    <li v-for="(value, key) in user" :key="key">
-      {{ key }}: {{ value }}
-    </li>
-  </ul>
-
-  <h3>Range</h3>
-  <span v-for="n in 5" :key="n">⭐</span>
-
-  <h3>Nested</h3>
-  <div v-for="group in groups" :key="group.name">
-    <strong>{{ group.name }}</strong>
-    <ul>
-      <li v-for="item in group.items" :key="item">{{ item }}</li>
-    </ul>
+  <div class="actions">
+    <button @click="addOne">add (mutating)</button>
+    <button @click="keepLong">keep long names (replace)</button>
   </div>
+
+  <ul>
+    <li v-for="f in fruits" :key="f">{{ f }}</li>
+  </ul>
 </template>
 
 <style scoped>
-h3 {
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+button {
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
   font-family: monospace;
-  margin: 16px 0 8px;
-  color: #42b883;
+  background: #42b883;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
 }
 ul {
   list-style: none;
   padding: 0;
   font-family: monospace;
+  font-size: 18px;
 }
 li {
-  padding: 4px 12px;
+  padding: 6px 12px;
   background: #f3f4f6;
-  border-radius: 4px;
-  margin-bottom: 4px;
-}
-span {
-  font-size: 24px;
-  margin-right: 4px;
+  border-radius: 6px;
+  margin-bottom: 6px;
 }
 </style>
