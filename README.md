@@ -30,6 +30,9 @@ A free, Video course that teaches **Vue.js from the ground up**, using a single 
 | 4 | SPA vs MPA — when Vue makes sense | _(theory only — no code)_ | _[https://youtu.be/S-E8TeO3_Vc]_ |
 | 5 | Template Syntax — Interpolation, v-html, v-bind, Render Functions | [`episode-5`](../../tree/episode-5) | _[https://youtu.be/zchOCwgXhO4]_ |
 | 6 | JavaScript Expressions inside Vue Templates | [`episode-6`](../../tree/episode-6) | _[https://youtu.be/uXouF6KxmFI]_ |
+| 7 | Directives — Arguments & Modifiers | [`episode-7`](../../tree/episode-7) | _[https://youtu.be/9UHBDZ-rnIE]_ |
+| 8 | Conditional Rendering & List Rendering — v-if, v-show, v-for, :key | [`episode-8`](../../tree/episode-8) | _[https://youtu.be/GxrhL5yrqkY]_ |
+| 9 | Forms — v-model on every input type | [`episode-9`](../../tree/episode-9) | _[https://youtu.be/zNCoAGXJ4L4]_ |
 
 > 🔄 The repo grows with each new episode. **Star** it to follow along.
 
