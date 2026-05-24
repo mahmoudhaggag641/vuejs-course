@@ -1,27 +1,23 @@
 <script setup>
 import { ref } from 'vue'
 
-const toggle = ref('no')
-
-const selectedFruit = ref(null)
-const fruits = [
-  { name: 'apple', stock: 5 },
-  { name: 'banana', stock: 12 },
-  { name: 'cherry', stock: 0 },
-]
+const message = ref('')
+const age = ref(0)
+const username = ref('')
 </script>
 
 <template>
-  <h3>true-value / false-value</h3>
-  <input type="checkbox" v-model="toggle" true-value="yes" false-value="no" />
-  <p>toggle = "{{ toggle }}"</p>
+  <h3>.lazy — syncs on change, not input</h3>
+  <input v-model.lazy="message" />
+  <p>Synced: {{ message }}</p>
 
-  <h3>v-bind on option value</h3>
-  <select v-model="selectedFruit">
-    <option disabled :value="null">Pick a fruit</option>
-    <option v-for="f in fruits" :key="f.name" :value="f">{{ f.name }}</option>
-  </select>
-  <p>selectedFruit = {{ selectedFruit }}</p>
+  <h3>.number — cast to number</h3>
+  <input type="number" v-model.number="age" />
+  <p>typeof age = {{ typeof age }}</p>
+
+  <h3>.trim — strip whitespace</h3>
+  <input v-model.trim="username" />
+  <p>length = {{ username.length }}</p>
 </template>
 
 <style scoped>
@@ -30,17 +26,17 @@ h3 {
   margin: 16px 0 8px;
   color: #42b883;
 }
-input[type="checkbox"] {
-  margin-right: 4px;
-}
-select {
+input {
+  padding: 8px 12px;
   font-family: monospace;
-  padding: 6px 10px;
-  margin-bottom: 6px;
+  font-size: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  width: 220px;
 }
 p {
   font-family: monospace;
   color: #42b883;
-  margin: 0;
+  margin: 4px 0 0;
 }
 </style>
