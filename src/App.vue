@@ -1,39 +1,39 @@
 <script setup>
 import { ref } from 'vue'
 
-const counter = ref(0)
-const mountedAt = ref(new Date().toLocaleTimeString())
-const now = ref(new Date().toLocaleTimeString())
+const items = ref([
+  { id: 1, label: 'one',   isCompleted: true  },
+  { id: 2, label: 'two',   isCompleted: false },
+  { id: 3, label: 'three', isCompleted: false },
+])
 
-function tick() {
-  counter.value++
-  now.value = new Date().toLocaleTimeString()
+function toggle(item) {
+  item.isCompleted = !item.isCompleted
 }
 </script>
 
 <template>
-  <p>Counter: {{ counter }}</p>
-  <p>Now: {{ now }}</p>
-  <p v-once>Mounted at: {{ mountedAt }}</p>
-  <button @click="tick">tick</button>
+  <div
+    v-for="item in items"
+    :key="item.id"
+    v-memo="[item.id, item.isCompleted]"
+    class="row"
+  >
+    <input type="checkbox" :checked="item.isCompleted" @change="toggle(item)" />
+    <span>{{ item.label }} — {{ item.isCompleted }}</span>
+  </div>
 </template>
 
 <style scoped>
-p {
+.row {
   font-family: monospace;
   font-size: 18px;
-  margin: 0 0 6px;
-}
-button {
-  padding: 8px 18px;
-  font-size: 14px;
-  font-weight: 600;
-  font-family: monospace;
-  background: #42b883;
-  color: white;
-  border: none;
+  padding: 6px 10px;
   border-radius: 6px;
-  cursor: pointer;
-  margin-top: 8px;
+  margin-bottom: 4px;
+  background: #f3f4f6;
+}
+input {
+  margin-right: 8px;
 }
 </style>
