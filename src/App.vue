@@ -1,12 +1,12 @@
 <script setup>
 import { ref } from 'vue'
 
-const name = ref('Mahmoud')
+const msg = ref('hello')
 </script>
 
 <template>
-  <p>Hello, {{ name }}!</p>
-  <p v-text="name">Hello, !</p>
+  <p>{{ msg }}</p>
+  <p v-pre>{{ msg }}</p>
 </template>
 
 <style scoped>
