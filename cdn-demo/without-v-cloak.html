@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Without v-cloak — flash problem</title>
+</head>
+<body>
+  <div id="app">
+    {{ msg }}
+  </div>
+
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script>
+    const { createApp } = Vue
+
+    setTimeout(() => {
+      createApp({
+        data() {
+          return { msg: 'hello' }
+        },
+      }).mount('#app')
+    }, 1500)
+  </script>
+</body>
+</html>

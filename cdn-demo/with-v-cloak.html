@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>With v-cloak — fixed</title>
+  <style>
+    [v-cloak] { display: none; }
+  </style>
+</head>
+<body>
+  <div id="app" v-cloak>
+    {{ msg }}
+  </div>
+
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script>
+    const { createApp } = Vue
+
+    setTimeout(() => {
+      createApp({
+        data() {
+          return { msg: 'hello' }
+        },
+      }).mount('#app')
+    }, 1500)
+  </script>
+</body>
+</html>
